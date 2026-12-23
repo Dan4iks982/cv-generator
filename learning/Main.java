@@ -10,15 +10,16 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
-        String name = "", surname = "", city = "";
+        String name = "", surname = "", city = "",phone="",email="";
         name = ask("Input your name:", name, scan);
         surname = ask("Input your surname:", surname, scan);
         city = ask("Input your city:", city, scan);
-
+        phone = ask("Input your phone (ex. +371 20000000):",phone,scan);
+        email = ask("Input your email (ex. Janis.berzins@gmail.com):",email,scan);
         ArrayList<String> skills = readSkills(scan);
         ArrayList<Job> jobs = readJobs(scan);
 
-        Person person = new Person(name, surname, city, skills, jobs);
+        Person person = new Person(name, surname, city, skills, jobs, phone, email);
         System.out.println(person);
         saveToFile(person);
         System.out.println("Press Enter to exit");
@@ -45,7 +46,6 @@ public class Main {
         }
         return skills;
     }
-
     public static ArrayList<Job> readJobs(Scanner scan) {
         String job = "";
         ArrayList<Job> jobs = new ArrayList<>();
