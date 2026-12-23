@@ -1,10 +1,15 @@
-package learning;
+package com.cvgenerator.console;
 
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import com.cvgenerator.model.Person;
+import com.cvgenerator.model.Job;
+import com.cvgenerator.model.Education;
+
 
 public class Main {
 

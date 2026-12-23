@@ -1,4 +1,4 @@
-package learning;
+package com.cvgenerator.model;
 
 public class Job {
     private String name;

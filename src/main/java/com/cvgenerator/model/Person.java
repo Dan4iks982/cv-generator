@@ -1,4 +1,4 @@
-package learning;
+package com.cvgenerator.model;
 
 import java.util.ArrayList;
 
