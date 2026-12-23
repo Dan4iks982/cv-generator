@@ -18,8 +18,8 @@ public class Main {
         email = ask("Input your email (ex. Janis.berzins@gmail.com):",email,scan);
         ArrayList<String> skills = readSkills(scan);
         ArrayList<Job> jobs = readJobs(scan);
-
-        Person person = new Person(name, surname, city, skills, jobs, phone, email);
+        ArrayList<Education> educations = readEducation(scan);
+        Person person = new Person(name, surname, city, skills, jobs, phone, email,educations);
         System.out.println(person);
         saveToFile(person);
         System.out.println("Press Enter to exit");
@@ -67,6 +67,28 @@ public class Main {
             }
         }
         return jobs;
+    }
+ public static ArrayList<Education> readEducation(Scanner scan) {
+        String UniversityName = "";
+        ArrayList<Education> education = new ArrayList<>();
+        System.out.println("Education:");
+        while (!UniversityName.equalsIgnoreCase("stop")) {
+
+            UniversityName = ask("University Name (stop to finish):", "", scan);
+            if (!UniversityName.equalsIgnoreCase("stop")) {
+
+                String faculty = ask("Faculty:", "", scan);
+                if (!faculty.equalsIgnoreCase("stop")) {
+
+                    String year = ask("Year:", "", scan);
+                    if (!year.equalsIgnoreCase("stop")) {
+                        Education newEducation = new Education(UniversityName, faculty, year);
+                        education.add(newEducation);
+                    }
+                }
+            }
+        }
+        return education;
     }
     public static void saveToFile( Person person){
         
