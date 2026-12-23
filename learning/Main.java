@@ -1,0 +1,65 @@
+package learning;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        String name = "", surname = "", city = "", skill = "", job = "";
+        name = ask("Input your name:", name, scan);
+        surname = ask("Input your surname:", surname, scan);
+        city = ask("Input your city:", city, scan);
+
+        ArrayList<String> skills = new ArrayList<>();
+        while (!skill.equalsIgnoreCase("stop")) {
+            skill = ask("Input skill (stop to finish):", "", scan);
+            if (!skill.equalsIgnoreCase("stop")) {
+                skills.add(skill);
+            }
+        }
+
+        ArrayList<Job> jobs = new ArrayList<>();
+        System.out.println("Input your experience:");
+        while (!job.equalsIgnoreCase("stop")) {
+
+            job = ask("Company (stop to finish):", "", scan);
+            if (!job.equalsIgnoreCase("stop")) {
+                
+                String position = ask("Position:", "", scan);
+                if (!position.equalsIgnoreCase("stop")) {
+                    
+                    String year = ask("Year:", "", scan);
+                    if (!year.equalsIgnoreCase("stop")) {
+                        Job newjob = new Job(job, position, year);
+                        jobs.add(newjob);
+                    }
+                }
+            }
+        }
+
+        Person person = new Person(name, surname, city, skills, jobs);
+        System.out.println(person);
+        try {
+
+            Files.writeString(Path.of("cv.txt"), person.toString());
+            System.out.println("CV saved to cv.txt");
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    public static String ask(String text, String ask, Scanner in) {
+        while (ask.isEmpty()) {
+            System.out.print(text);
+            ask = in.nextLine();
+        }
+        return ask;
+    }
+
+}

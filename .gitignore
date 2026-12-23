@@ -1,0 +1,4 @@
+cv.txt
+*.class
+bin/
+.vscode/
