@@ -11,6 +11,10 @@ public class Education {
         this.year = year;
     }
 
+    public String getUniversityName() {return universityName;}
+    public String faculty() {return faculty;}
+    public String year() {return year;}
+
     @Override
     public String toString() {
         String text = universityName + ", " + faculty + " (" + year + ")";
