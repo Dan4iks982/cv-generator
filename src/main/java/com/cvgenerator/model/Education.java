@@ -12,8 +12,8 @@ public class Education {
     }
 
     public String getUniversityName() {return universityName;}
-    public String faculty() {return faculty;}
-    public String year() {return year;}
+    public String getFaculty() {return faculty;}
+    public String getYear() {return year;}
 
     @Override
     public String toString() {
