@@ -10,6 +10,11 @@ public class Job {
         this.position = position;
         this.time = time;
     }
+
+    public String getName() {return name;}
+    public String getPosition() {return position;}
+    public String getTime() {return time;}
+
     @Override
     public String toString() {
         String text = name + ", " + position + " (" + time+")";
