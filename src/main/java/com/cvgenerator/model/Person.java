@@ -23,6 +23,14 @@ public class Person {
         this.email=email;
         this.educations=educations;
     }
+    public String getName(){return name;}
+    public String getSurname(){return surname;}
+    public String getCity(){return city;}
+    public String getPhone(){return phone;}
+    public String getEmail(){return email;}
+    public ArrayList<String> getSkills(){return skills;}
+    public ArrayList<Job> getJobs(){return jobs;}
+    public ArrayList<Education> getEducations(){return educations;}
 
     @Override
     public String toString() {
