@@ -20,22 +20,29 @@ public class FormController {
     }
 
     @GetMapping("/create")
-    public String recieveData(@RequestParam String name, @RequestParam String surname,@RequestParam String city, @RequestParam String phone, @RequestParam String email,@RequestParam  ArrayList<String> skills, @RequestParam String university, @RequestParam String faculty, @RequestParam String educationStart, @RequestParam String educationEnd, @RequestParam String company, @RequestParam String role, @RequestParam String jobStart, @RequestParam String jobEnd, Model model) {
+    public String recieveData(@RequestParam String name, @RequestParam String surname, @RequestParam String city,
+            @RequestParam String phone, @RequestParam String email, @RequestParam ArrayList<String> skills,
+            @RequestParam String university, @RequestParam String faculty, @RequestParam String educationStart,
+            @RequestParam String educationEnd, @RequestParam String company, @RequestParam String role,
+            @RequestParam String jobStart, @RequestParam String jobEnd, Model model) {
 
-         String jobPeriod = jobStart + " --- " + jobEnd;
-         Job job = new Job(company, role, jobPeriod);
-         ArrayList<Job> jobs = new ArrayList<>();
-         jobs.add(job);
+        String jobPeriod = jobStart + " --- " + jobEnd;
+        Job job = new Job(company, role, jobPeriod);
+        ArrayList<Job> jobs = new ArrayList<>();
+        jobs.add(job);
 
-         String educationPeriod = educationStart + " --- " + educationEnd;
-         Education education = new Education(university, faculty, educationPeriod);
-         ArrayList<Education> educations = new ArrayList<>();
-         educations.add(education);
+        String educationPeriod = educationStart + " --- " + educationEnd;
+        Education education = new Education(university, faculty, educationPeriod);
+        ArrayList<Education> educations = new ArrayList<>();
+        educations.add(education);
 
-         Person person = new Person(name,surname,city,skills,jobs,phone,email,educations);
-         //System.out.println(person);
-         System.out.println(jobs.get(0));
-         System.out.println(jobs);
+        
+        if (name.isBlank()) {
+            model.addAttribute("error", "Write your name!");
+            return "form";
+        }
+        Person person = new Person(name, surname, city, skills, jobs, phone, email, educations);
+        System.out.println(person);
         model.addAttribute(person);
         return "cv";
     }

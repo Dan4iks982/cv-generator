@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Ahuennij CV generator</title>
 </head>
+
 <body>
     <h1>Personal information</h1>
     <form action="/create">
-        Name: <input name="name"><br>
+        <p th:if="${error}" th:text="${error}"></p>
+        <p th:unless="${error}">Name: <input name="name"> </p>
+        <!--  Name: <input name="name"><br>  -->
         Surname: <input name="surname"><br>
         City: <input name="city"><br>
         Phone: <input name="phone"><br>
@@ -26,4 +30,5 @@
         <button>Create</button>
     </form>
 </body>
+
 </html>
