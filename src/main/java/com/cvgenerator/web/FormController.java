@@ -1,6 +1,7 @@
 package com.cvgenerator.web;
 
 import java.util.ArrayList;
+import org.springframework.ui.Model;
 
 import com.cvgenerator.model.Education;
 import com.cvgenerator.model.Job;
@@ -19,7 +20,7 @@ public class FormController {
     }
 
     @GetMapping("/create")
-    public String recieveData(@RequestParam String name, @RequestParam String surname,@RequestParam String city, @RequestParam String phone, @RequestParam String email,@RequestParam  ArrayList<String> skills, @RequestParam String university, @RequestParam String faculty, @RequestParam String educationStart, @RequestParam String educationEnd, @RequestParam String company, @RequestParam String role, @RequestParam String jobStart, @RequestParam String jobEnd) {
+    public String recieveData(@RequestParam String name, @RequestParam String surname,@RequestParam String city, @RequestParam String phone, @RequestParam String email,@RequestParam  ArrayList<String> skills, @RequestParam String university, @RequestParam String faculty, @RequestParam String educationStart, @RequestParam String educationEnd, @RequestParam String company, @RequestParam String role, @RequestParam String jobStart, @RequestParam String jobEnd, Model model) {
 
          String jobPeriod = jobStart + " --- " + jobEnd;
          Job job = new Job(company, role, jobPeriod);
@@ -32,9 +33,11 @@ public class FormController {
          educations.add(education);
 
          Person person = new Person(name,surname,city,skills,jobs,phone,email,educations);
-         System.out.println(person);
-        return "form";
+         //System.out.println(person);
+         System.out.println(jobs.get(0));
+         System.out.println(jobs);
+        model.addAttribute(person);
+        return "cv";
     }
-
 
 }
