@@ -5,25 +5,33 @@
     <title>Ahuennij CV generator</title>
 </head>
 <body>
-    <h1>Personal information</h1>
-    <form action="/create">
-        Name: <input name="name"><br>
-        Surname: <input name="surname"><br>
-        City: <input name="city"><br>
-        Phone: <input name="phone"><br>
-        Email: <input name="email"><br>
-        Skills: <input name="skills"><br>
+<h1>Personal information</h1>
+<form action="/create">
+    Name: <input name="name"><br>
+    Surname: <input name="surname"><br>
+    City: <input name="city"><br>
+    Phone: <input name="phone"><br>
+    Email: <input name="email"><br>
+    Skills: <input name="skills"><br>
+    <button>Create profile</button>
 
-        <h2> Education </h2>
-        University: <input name="university"><br>
-        Faculty: <input name="faculty"><br>
-        From <input type="date" name="educationStart"> To <input type="date" name="educationEnd"><br>
+</form>
 
-        <h2> Commercial experience </h2>
-        Company: <input name="company"><br>
-        Role: <input name="role"><br>
-        From <input type="date" name="jobStart"> To <input type="date" name="jobEnd"><br>
-        <button>Create</button>
-    </form>
+
+<form action ="/addEducation">
+    <h2> Education </h2>
+    University: <input name="university"><br>
+    Faculty: <input name="faculty"><br>
+    From <input type="date" name="educationStart"> To <input type="date" name="educationEnd"><br>
+    <button> Add education </button>
+</form>
+
+<form action ="/addJob">
+    <h2> Commercial experience </h2>
+    Company: <input name="company"><br>
+    Role: <input name="role"><br>
+    From <input type="date" name="jobStart"> To <input type="date" name="jobEnd"><br>
+    <button> Add job </button><br><br><br>
+</form>
 </body>
 </html>
