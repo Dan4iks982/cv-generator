@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Result</title>
+</head>
+
+<body>
+    <header>
+        <h1>Your CV:</h1>
+        <p></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Profile</h2>
+            <p>Name: <span th:text="${person.name}"></span> </p>
+            <p>Surname: <span th:text="${person.surname}"></span></p>
+            <p>City: <span th:text="${person.city}"></span> </p>
+            <p>Phone: <span th:text="${person.phone}"></span></p>
+            <p>Email: <span th:text="${person.email}"></span> </p>
+
+        </section>
+
+        <section>
+            <article>
+                <h3></h3>
+                <section>
+                    <h2>Experience</h2>
+                    <ul>
+                        <li th:text="${person.jobs.get(0)}"></li>
+
+                    </ul>
+
+
+                </section>
+
+            </article>
+        </section>
+
+        <section>
+            <h2>Skills</h2>
+            <ul>
+                <li th:each="t : ${person.skills}" th:text="${t}"></li>
+            </ul>
+        </section>
+    </main>
+</body>
+
+</html>
