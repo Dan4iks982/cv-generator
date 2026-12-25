@@ -1,6 +1,9 @@
 package com.cvgenerator.web;
 
 import java.util.ArrayList;
+
+import com.cvgenerator.model.Education;
+import com.cvgenerator.model.Job;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,9 +19,22 @@ public class FormController {
     }
 
     @GetMapping("/create")
-    public String recieveData(@RequestParam String name, @RequestParam String surname,@RequestParam String city, @RequestParam String phone, @RequestParam String email,@RequestParam  ArrayList<String> skills) {
-         Person person = new Person(name,surname,city,skills,new ArrayList<>(),phone,email,new ArrayList<>());
+    public String recieveData(@RequestParam String name, @RequestParam String surname,@RequestParam String city, @RequestParam String phone, @RequestParam String email,@RequestParam  ArrayList<String> skills, @RequestParam String university, @RequestParam String faculty, @RequestParam String educationStart, @RequestParam String educationEnd, @RequestParam String company, @RequestParam String role, @RequestParam String jobStart, @RequestParam String jobEnd) {
+
+         String jobPeriod = jobStart + " --- " + jobEnd;
+         Job job = new Job(company, role, jobPeriod);
+         ArrayList<Job> jobs = new ArrayList<>();
+         jobs.add(job);
+
+         String educationPeriod = educationStart + " --- " + educationEnd;
+         Education education = new Education(university, faculty, educationPeriod);
+         ArrayList<Education> educations = new ArrayList<>();
+         educations.add(education);
+
+         Person person = new Person(name,surname,city,skills,jobs,phone,email,educations);
          System.out.println(person);
         return "form";
     }
+
+
 }
