@@ -28,9 +28,23 @@
             <article>
                 <h3></h3>
                 <section>
-                    <h2>Experience</h2>
+                    <h2>Work experience</h2>
                     <ul>
-                        <li th:text="${person.jobs.get(0)}"></li>
+                        <li th:each="t : ${person.jobs}" th:text="${t}"></li>
+
+                    </ul>
+                </section>
+
+            </article>
+        </section>
+
+        <section>
+            <article>
+                <h3></h3>
+                <section>
+                    <h2>Education</h2>
+                    <ul>
+                        <li th:each="t : ${person.educations}" th:text="${t}"></li>
 
                     </ul>
 
