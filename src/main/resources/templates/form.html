@@ -9,31 +9,25 @@
 <body>
     <h1>Personal information</h1>
     <form action="/create">
-        Name: <input name="name" th:placeholder="${nameError}" ><br>
-        Surname: <input name="surname" th:placeholder="${surnameError}"><br>
-        City: <input name="city" th:placeholder="${cityError}"><br>
-        Phone: <input name="phone" th:placeholder="${phoneError}"><br>
-        Email: <input name="email" th:placeholder="${emailError}"><br>
-        Skills: <input name="skills"><br>
-        <button>Create profile</button>
-
-    </form>
-
-
-    <form action="/addEducation">
+        Name: <input name="name" th:placeholder="${nameError}" th:value="${nameMemory}"><br>
+        Surname: <input name="surname" th:placeholder="${surnameError}" th:value="${surnameMemory}"><br>
+        City: <input name="city" th:placeholder="${cityError}" th:value="${cityMemory}"><br>
+        Phone: <input name="phone" th:placeholder="${phoneError}" th:value="${phoneMemory}"><br>
+        Email: <input name="email" th:placeholder="${emailError}" th:value="${emailMemory}"><br>
+        Skills: <input name="skills" th:value="${skillsMemory}"><br>
+        <button formaction="/create">Create profile</button>
+        
         <h2> Education </h2>
-        University: <input name="university"><br>
-        Faculty: <input name="faculty"><br>
-        From <input type="date" name="educationStart"> To <input type="date" name="educationEnd"><br>
-        <button> Add education </button>
-    </form>
+        University: <input name="university" th:value="${universityMemory}"><br>
+        Faculty: <input name="faculty" th:value="${facultyMemory}" ><br>
+        From <input type="date" name="educationStart" th:value="${eduStartMemory}"> To <input type="date" name="educationEnd" th:value="${eduEndMemory}"><br>
+        <button formaction="/addEducation"> Add education </button>
 
-    <form action="/addJob">
         <h2> Commercial experience </h2>
-        Company: <input name="company"><br>
-        Role: <input name="role"><br>
-        From <input type="date" name="jobStart"> To <input type="date" name="jobEnd"><br>
-        <button> Add job </button><br><br><br>
+        Company: <input name="company" th:value="${companyMemory}" ><br>
+        Role: <input name="role" th:value="${roleMemory}"><br>
+        From <input type="date" name="jobStart" th:value="${jobStartMemory}"> To <input type="date" name="jobEnd"th:value="${jobEndMemory}"><br>
+        <button formaction="/addJob"> Add job </button><br><br><br>
     </form>
 </body>
 
